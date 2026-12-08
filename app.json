@@ -4,13 +4,13 @@
     "slug": "recordai",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/images/recordai-mark.png",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/images/recordai-mark-adaptive.png",
       "resizeMode": "contain",
-      "backgroundColor": "#575fcf"
+      "backgroundColor": "#AD3125"
     },
     "ios": {
       "supportsTablet": true,
@@ -18,24 +18,30 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#575fcf"
+        "foregroundImage": "./assets/images/recordai-mark-adaptive.png",
+        "backgroundColor": "#AD3125"
       },
       "package": "com.seuusuario.recordai",
-      "permissions": [
-        "CAMERA",
-        "RECORD_AUDIO",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
-      ]
+      "allowBackup": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/images/recordai-mark.png"
     },
-    "extra": {
-      "eas": {
-        "projectId": "seu-project-id-vai-aparecer-aqui-depois"
-      }
-    }
+    "plugins": [
+      "expo-router",
+      ["expo-image-picker", {
+        "photosPermission": "Permita selecionar fotos e vídeos para suas memórias.",
+        "cameraPermission": "Permita capturar fotos e vídeos para suas memórias.",
+        "microphonePermission": "Permita gravar o som dos seus vídeos."
+      }],
+      ["expo-audio", {
+        "microphonePermission": "Permita gravar relatos de voz para suas memórias."
+      }],
+      ["expo-camera", {
+        "cameraPermission": "Permita capturar fotos e vídeos para suas memórias.",
+        "microphonePermission": "Permita gravar o som dos seus vídeos."
+      }],
+      "expo-secure-store"
+    ]
   }
 }
