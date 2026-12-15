@@ -32,7 +32,9 @@ export function watchRevoked(callback?: () => void) {
 function endpoint() {
   const configured = process.env.EXPO_PUBLIC_RECORDAI_ACCOUNT_URL?.trim();
   const localWeb = desktop && typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
-  const address = configured || (localWeb ? `http://${window.location.hostname}:8788` : '');
+  const sameOrigin = configured === '/api' && desktop && typeof window !== 'undefined';
+  const address = sameOrigin ? new URL(configured, window.location.origin).href
+    : configured || (localWeb ? `http://${window.location.hostname}:8788` : '');
   if (!address) throw new AccountError(503, 'O endereço do serviço de contas ainda precisa ser configurado.');
   const url = new URL(address);
   if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) {

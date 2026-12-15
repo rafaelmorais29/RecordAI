@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: recordai-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && EXPO_PUBLIC_RECORDAI_ACCOUNT_URL=/api npx expo export --platform web
+    startCommand: node scripts/demo-server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
